@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>MORANA · Cups sold</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0c;--panel:#151517;--line:#26262a;--fg:#f4f1ea;--muted:#9a978f;--red:#e8341c;--amber:#ffb020;--ok:#35c26b}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif}
+body{min-height:100vh;background:radial-gradient(1200px 600px at 50% -10%,rgba(232,52,28,.22),transparent 60%),var(--bg)}
+.wrap{max-width:960px;margin:0 auto;padding:28px 20px 48px}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-family:Anton,Impact,sans-serif;font-size:28px;letter-spacing:.06em}
+.logo span{color:var(--red)}
+.tag{color:var(--muted);font-size:13px;letter-spacing:.04em}
+.live{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(53,194,107,.6);animation:p 2s infinite}
+@keyframes p{70%{box-shadow:0 0 0 8px rgba(53,194,107,0)}100%{box-shadow:0 0 0 0 rgba(53,194,107,0)}}
+.hero{margin-top:36px;text-align:center}
+.kicker{text-transform:uppercase;letter-spacing:.18em;font-size:12px;color:var(--muted)}
+.big{font-family:Anton,Impact,sans-serif;font-size:clamp(84px,22vw,200px);line-height:.95;margin:10px 0 6px;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#fff,#f0c9a8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);font-size:15px}
+.bar{margin:28px auto 0;max-width:620px}
+.barlab{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:8px}
+.track{height:12px;border-radius:999px;background:var(--panel);border:1px solid var(--line);overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--amber));border-radius:999px;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:36px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card h3{margin:0;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.card .n{font-family:Anton,Impact,sans-serif;font-size:44px;margin-top:8px;font-variant-numeric:tabular-nums}
+.card .s{color:var(--muted);font-size:13px;margin-top:2px}
+.split{height:8px;border-radius:999px;overflow:hidden;display:flex;margin-top:14px;background:var(--line)}
+.split i{display:block;height:100%}
+.packs{margin-top:14px}
+.packs h2{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:28px 0 10px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:12px 10px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--muted);font-weight:500;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.foot{margin-top:26px;color:var(--muted);font-size:12px;line-height:1.6}
+/* lock screen */
+.lock{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.lockbox{width:100%;max-width:380px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:32px;text-align:center}
+.lockbox .logo{font-size:40px}
+.lockbox p{color:var(--muted);font-size:14px;margin:8px 0 22px}
+input{width:100%;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:#0e0e10;color:var(--fg);font-size:16px;outline:none}
+input:focus{border-color:var(--red)}
+button{width:100%;margin-top:12px;padding:14px;border:0;border-radius:12px;background:var(--red);color:#fff;font-weight:700;font-size:15px;cursor:pointer}
+.err{color:#ff6b5b;font-size:13px;min-height:18px;margin-top:10px}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div id="lock" class="lock">
+  <form class="lockbox" id="form">
+    <div class="logo">MOR<span>A</span>NA</div>
+    <p>Founders only. Enter the password to see cups sold.</p>
+    <input id="pw" type="password" autocomplete="current-password" placeholder="Password" autofocus>
+    <label style="display:flex;gap:8px;align-items:center;justify-content:center;color:var(--muted);font-size:13px;margin-top:12px"><input id="remember" type="checkbox" style="width:auto"> Remember on this device</label>
+    <button type="submit">Unlock</button>
+    <div class="err" id="err"></div>
+  </form>
+</div>
+
+<div id="app" class="hide">
+  <div class="wrap">
+    <div class="brand">
+      <div><div class="logo">MOR<span>A</span>NA</div><div class="tag">Bad behaviours. Better macros.</div></div>
+      <div class="live"><span class="dot"></span><span id="updated">Updating…</span></div>
+    </div>
+    <section class="hero">
+      <div class="kicker">Cups sold · all time</div>
+      <div class="big" id="total">0</div>
+      <div class="sub">Shopify + TikTok Shop</div>
+      <div class="bar">
+        <div class="barlab"><span>First batch sold through</span><span id="pct">0%</span></div>
+        <div class="track"><div class="fill" id="fill"></div></div>
+        <div class="barlab" style="margin-top:6px"><span id="left"></span><span>of 5,004 cups</span></div>
+      </div>
+    </section>
+    <div class="grid">
+      <div class="card"><h3>TikTok Shop</h3><div class="n" id="tt">0</div><div class="s" id="ttp"></div></div>
+      <div class="card"><h3>Shopify · eatmorana.com</h3><div class="n" id="sh">0</div><div class="s" id="shp"></div></div>
+      <div class="card"><h3>Shopify today</h3><div class="n" id="today">0</div><div class="s">cups since midnight SGT</div></div>
+    </div>
+    <div class="split" id="split"></div>
+    <div class="packs">
+      <h2>By pack</h2>
+      <table><thead><tr><th>Pack</th><th>TikTok packs</th><th>Shopify packs</th><th>Cups</th></tr></thead><tbody id="rows"></tbody></table>
+    </div>
+    <div class="foot">Updates every hour. Cups = packs × cups per pack (Twin 2 · Trio 3 · Protein 6 · Case 12). TikTok figures are items sold from Seller Center, before refunds. Shopify figures are net of returns.</div>
+  </div>
+</div>
+
+<script>
+const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+async function decrypt(pw) {
+  const r = await fetch('data.enc.json?t=' + Date.now(), { cache: 'no-store' });
+  const e = await r.json();
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(e.salt), iterations: e.iter, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+  const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(e.iv) }, key, b64(e.data));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+const fmt = (n) => Math.round(n).toLocaleString('en-SG');
+function countUp(el, to) {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const from = Number(el.dataset.v || 0); el.dataset.v = to;
+  if (reduce || from === to) { el.textContent = fmt(to); return; }
+  const t0 = performance.now(), d = 1200;
+  const step = (t) => { const k = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - k, 3);
+    el.textContent = fmt(from + (to - from) * e); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+function render(d) {
+  const sh = d.shopify_cups, tt = d.tiktok_cups, total = sh + tt;
+  countUp(document.getElementById('total'), total);
+  countUp(document.getElementById('tt'), tt);
+  countUp(document.getElementById('sh'), sh);
+  countUp(document.getElementById('today'), d.shopify_today_cups || 0);
+  document.getElementById('ttp').textContent = total ? Math.round(tt / total * 100) + '% of all cups' : '';
+  document.getElementById('shp').textContent = total ? Math.round(sh / total * 100) + '% of all cups' : '';
+  const goal = 5004, pct = Math.min(100, total / goal * 100);
+  document.getElementById('pct').textContent = pct.toFixed(1) + '%';
+  document.getElementById('fill').style.width = pct + '%';
+  document.getElementById('left').textContent = total >= goal ? 'Batch sold out 🔥' : fmt(goal - total) + ' cups to go';
+  const split = document.getElementById('split'); split.replaceChildren();
+  [[tt, '#e8341c'], [sh, '#ffb020']].forEach(([v, c]) => { const i = document.createElement('i'); i.style.width = (total ? v / total * 100 : 0) + '%'; i.style.background = c; split.appendChild(i); });
+  const tb = document.getElementById('rows'); tb.replaceChildren();
+  (d.packs || []).forEach((p) => {
+    const tr = document.createElement('tr');
+    [p.name, fmt(p.tiktok), fmt(p.shopify), fmt((p.tiktok + p.shopify) * p.cups)].forEach((v) => { const td = document.createElement('td'); td.textContent = v; tr.appendChild(td); });
+    tb.appendChild(tr);
+  });
+  const u = new Date(d.updated_at);
+  document.getElementById('updated').textContent = 'Updated ' + u.toLocaleString('en-SG', { timeZone: 'Asia/Singapore', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
+}
+let PW = null;
+async function unlock(pw) {
+  const d = await decrypt(pw); PW = pw;
+  document.getElementById('lock').classList.add('hide');
+  document.getElementById('app').classList.remove('hide');
+  render(d);
+}
+document.getElementById('form').addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  const pw = document.getElementById('pw').value, err = document.getElementById('err');
+  err.textContent = '';
+  try { await unlock(pw); if (document.getElementById('remember').checked) { try { localStorage.setItem('mc_pw', pw); } catch {} } }
+  catch { err.textContent = 'Wrong password. Try again.'; }
+});
+(async () => { let saved = null; try { saved = localStorage.getItem('mc_pw'); } catch {} if (saved) { try { await unlock(saved); } catch { try { localStorage.removeItem('mc_pw'); } catch {} } } })();
+setInterval(async () => { if (PW) { try { render(await decrypt(PW)); } catch {} } }, 5 * 60 * 1000);
+</script>
+</body>
+</html>
